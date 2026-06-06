@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Template Notion "Pilotage Business Solo" — 27€</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --noir: #111111;
+      --gris-fonce: #333333;
+      --gris: #666666;
+      --gris-clair: #f4f4f4;
+      --blanc: #ffffff;
+      --accent: #2D6A4F;
+      --accent-hover: #1B4332;
+      --accent-light: #D8F3DC;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--noir);
+      background: var(--blanc);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      color: var(--noir);
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--gris);
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+
+    .cta-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--blanc);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .cta-sub {
+      font-size: 13px;
+      color: var(--gris);
+    }
+
+    /* PROBLÈME */
+    .section-problem {
+      background: var(--gris-clair);
+      padding: 64px 0;
+    }
+
+    .section-problem .container {
+      text-align: center;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gris);
+      margin-bottom: 16px;
+    }
+
+    .section-problem h2 {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 800;
+      margin-bottom: 24px;
+      line-height: 1.25;
+    }
+
+    .problem-list {
+      list-style: none;
+      text-align: left;
+      display: inline-block;
+      margin: 0 auto;
+    }
+
+    .problem-list li {
+      font-size: 16px;
+      color: var(--gris-fonce);
+      padding: 10px 0;
+      padding-left: 28px;
+      position: relative;
+    }
+
+    .problem-list li::before {
+      content: "✗";
+      position: absolute;
+      left: 0;
+      color: #cc3333;
+      font-weight: 700;
+    }
+
+    /* SOLUTION */
+    .section-solution {
+      padding: 72px 0;
+      text-align: center;
+    }
+
+    .section-solution h2 {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .section-solution p {
+      font-size: 17px;
+      color: var(--gris);
+      max-width: 540px;
+      margin: 0 auto 48px;
+    }
+
+    /* MOCKUP */
+    .mockup {
+      background: var(--gris-clair);
+      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 32px 24px;
+      margin-bottom: 48px;
+      text-align: left;
+    }
+
+    .mockup-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .mockup-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ddd;
+    }
+
+    .mockup-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gris);
+    }
+
+    .mockup-sections {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mockup-section {
+      background: var(--blanc);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #ebebeb;
+    }
+
+    .mockup-icon {
+      font-size: 20px;
+      width: 32px;
+      text-align: center;
+    }
+
+    .mockup-section-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--noir);
+    }
+
+    .mockup-section-desc {
+      font-size: 12px;
+      color: var(--gris);
+    }
+
+    /* BÉNÉFICES */
+    .section-benefits {
+      background: var(--gris-clair);
+      padding: 72px 0;
+    }
+
+    .section-benefits h2 {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 800;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .benefits-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .benefit-card {
+      background: var(--blanc);
+      border-radius: 10px;
+      padding: 24px;
+      border: 1px solid #e8e8e8;
+    }
+
+    .benefit-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--noir);
+    }
+
+    .benefit-card p {
+      font-size: 14px;
+      color: var(--gris);
+      line-height: 1.55;
+    }
+
+    /* CONTENU */
+    .section-content {
+      padding: 72px 0;
+    }
+
+    .section-content h2 {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .section-content .section-sub {
+      text-align: center;
+      color: var(--gris);
+      margin-bottom: 40px;
+    }
+
+    .content-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+    }
+
+    .content-list li {
+      font-size: 15px;
+      padding-left: 28px;
+      position: relative;
+      color: var(--gris-fonce);
+    }
+
+    .content-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* PREUVE SOCIALE */
+    .section-proof {
+      background: var(--gris-clair);
+      padding: 72px 0;
+      text-align: center;
+    }
+
+    .section-proof h2 {
+      font-size: clamp(20px, 4vw, 28px);
+      font-weight: 800;
+      margin-bottom: 40px;
+    }
+
+    .testimonials {
+      display: grid;
+      gap: 20px;
+    }
+
+    .testimonial {
+      background: var(--blanc);
+      border-radius: 10px;
+      padding: 24px;
+      border: 1px solid #e8e8e8;
+      text-align: left;
+    }
+
+    .testimonial-text {
+      font-size: 15px;
+      color: var(--gris-fonce);
+      margin-bottom: 16px;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--noir);
+    }
+
+    .testimonial-role {
+      font-size: 13px;
+      color: var(--gris);
+    }
+
+    /* PRIX */
+    .section-price {
+      padding: 72px 0;
+      text-align: center;
+    }
+
+    .section-price h2 {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-price .section-sub {
+      color: var(--gris);
+      margin-bottom: 40px;
+    }
+
+    .price-card {
+      background: var(--blanc);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 40px 32px;
+      max-width: 400px;
+      margin: 0 auto 40px;
+    }
+
+    .price-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .price-amount {
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--noir);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .price-amount span {
+      font-size: 24px;
+      font-weight: 700;
+      vertical-align: top;
+      line-height: 1.4;
+    }
+
+    .price-note {
+      font-size: 13px;
+      color: var(--gris);
+      margin-bottom: 28px;
+    }
+
+    .price-features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 28px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .price-features li {
+      font-size: 14px;
+      padding-left: 22px;
+      position: relative;
+      color: var(--gris-fonce);
+    }
+
+    .price-features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-price {
+      display: block;
+      background: var(--accent);
+      color: var(--blanc);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s;
+      text-align: center;
+    }
+
+    .btn-price:hover { background: var(--accent-hover); }
+
+    .price-guarantee {
+      font-size: 13px;
+      color: var(--gris);
+      margin-top: 16px;
+    }
+
+    /* FAQ */
+    .section-faq {
+      background: var(--gris-clair);
+      padding: 72px 0;
+    }
+
+    .section-faq h2 {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 800;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--blanc);
+      border-radius: 10px;
+      padding: 24px;
+      border: 1px solid #e8e8e8;
+    }
+
+    .faq-question {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--noir);
+      margin-bottom: 10px;
+    }
+
+    .faq-answer {
+      font-size: 14px;
+      color: var(--gris);
+      line-height: 1.6;
+    }
+
+    /* FOOTER CTA */
+    .section-footer-cta {
+      padding: 72px 0;
+      text-align: center;
+      background: var(--noir);
+      color: var(--blanc);
+    }
+
+    .section-footer-cta h2 {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .section-footer-cta p {
+      font-size: 17px;
+      color: #aaa;
+      margin-bottom: 36px;
+    }
+
+    .btn-footer {
+      display: inline-block;
+      background: var(--blanc);
+      color: var(--noir);
+      font-size: 17px;
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+
+    .btn-footer:hover { opacity: 0.9; }
+
+    /* FOOTER */
+    footer {
+      padding: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--gris);
+    }
+
+    @media (max-width: 600px) {
+      .price-amount { font-size: 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Template Notion · Accès immédiat</div>
+      <h1>Tu gères ton business solo<br>dans ta tête.<br><em>Arrête ça.</em></h1>
+      <p class="hero-sub">
+        Le template Notion qui centralise tes revenus, tes clients, tes projets et tes priorités — en un seul endroit, une fois pour toutes.
+      </p>
+      <div class="cta-block">
+        <a href="https://solosysteme.lemonsqueezy.com" class="btn-primary">Obtenir le template — 27€</a>
+        <span class="cta-sub">Accès immédiat · Paiement sécurisé · TVA incluse</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLÈME -->
+  <section class="section-problem">
+    <div class="container">
+      <div class="section-label">Le problème</div>
+      <h2>Tu es compétent dans ton métier.<br>Mais piloter ton business, c'est autre chose.</h2>
+      <ul class="problem-list">
+        <li>Tes devis traînent dans un Google Doc, tes relances dans ta tête</li>
+        <li>Tu ne sais pas exactement combien tu as gagné ce mois-ci</li>
+        <li>Tu perds du temps à chercher l'info au lieu de l'utiliser</li>
+        <li>Chaque lundi matin tu repars de zéro au lieu d'avancer</li>
+        <li>Tu as essayé Trello, Airtable, des tableaux Excel — rien n'a tenu</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="section-solution">
+    <div class="container">
+      <div class="section-label">La solution</div>
+      <h2>Un système qui fonctionne parce qu'il est conçu pour toi</h2>
+      <p>
+        Pas un outil généraliste. Un template construit pour le solopreneur qui veut avancer vite, voir clair, et ne rien oublier.
+      </p>
+
+      <!-- MOCKUP -->
+      <div class="mockup">
+        <div class="mockup-header">
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+          <span class="mockup-title">Pilotage Business Solo — Vue principale</span>
+        </div>
+        <div class="mockup-sections">
+          <div class="mockup-section">
+            <div class="mockup-icon">📊</div>
+            <div>
+              <div class="mockup-section-name">Dashboard revenus</div>
+              <div class="mockup-section-desc">MRR, objectif mensuel, écart en temps réel</div>
+            </div>
+          </div>
+          <div class="mockup-section">
+            <div class="mockup-icon">👤</div>
+            <div>
+              <div class="mockup-section-name">Base clients</div>
+              <div class="mockup-section-desc">Statut, CA généré, relances programmées</div>
+            </div>
+          </div>
+          <div class="mockup-section">
+            <div class="mockup-icon">🗂️</div>
+            <div>
+              <div class="mockup-section-name">Pipeline projets</div>
+              <div class="mockup-section-desc">Devis → En cours → Livré → Facturé</div>
+            </div>
+          </div>
+          <div class="mockup-section">
+            <div class="mockup-icon">🎯</div>
+            <div>
+              <div class="mockup-section-name">Priorités hebdo</div>
+              <div class="mockup-section-desc">3 actions max par semaine, liées aux objectifs</div>
+            </div>
+          </div>
+          <div class="mockup-section">
+            <div class="mockup-icon">📈</div>
+            <div>
+              <div class="mockup-section-name">Suivi croissance</div>
+              <div class="mockup-section-desc">Graphiques mensuels, décisions à prendre</div>
+            </div>
+          </div>
+          <div class="mockup-section">
+            <div class="mockup-icon">💡</div>
+            <div>
+              <div class="mockup-section-name">Idées & backlog</div>
+              <div class="mockup-section-desc">Capturer sans perdre, prioriser sans stress</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BÉNÉFICES -->
+  <section class="section-benefits">
+    <div class="container">
+      <h2>Ce que tu gagnes concrètement</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <h3>15 minutes de revue le lundi</h3>
+          <p>Au lieu de 2 heures à reconstituer où tu en es. Tout est là, structuré, prêt à lire.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Zéro oubli de relance client</h3>
+          <p>Les devis non signés, les factures en attente, les clients silencieux — le template te les signale automatiquement.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Tu sais exactement où tu en es</h3>
+          <p>Revenus du mois, objectif, écart — en un coup d'œil. Pas de calculs, pas de recherche.</p>
+        </div>
+        <div class="benefit-card">
+          <h3>Un système que tu utilises vraiment</h3>
+          <p>Simple à maintenir, pas chronophage. Conçu pour tenir sur la durée, pas pour impressionner.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENU -->
+  <section class="section-content">
+    <div class="container">
+      <h2>Ce qu'il y a dans le template</h2>
+      <p class="section-sub">6 sections opérationnelles, prêtes à l'emploi le jour même.</p>
+      <ul class="content-list">
+        <li>Dashboard principal avec vue revenus mensuelle et objectif</li>
+        <li>Base de données clients avec statut, CA, date de dernier contact</li>
+        <li>Pipeline projets en 4 étapes (Devis / En cours / Livré / Facturé)</li>
+        <li>Système de priorités hebdo — 3 actions max, pas plus</li>
+        <li>Suivi de croissance mois par mois avec colonnes décisions</li>
+        <li>Backlog idées pour ne rien perdre sans se disperser</li>
+        <li>Formules Notion préconfigurées (CA mensuel, taux de conversion, etc.)</li>
+        <li>Guide d'installation en 10 minutes (vidéo + texte)</li>
+        <li>Guide de prise en main semaine 1 pour ancrer l'habitude</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PREUVE SOCIALE -->
+  <section class="section-proof">
+    <div class="container">
+      <h2>Ce qu'en disent les premiers utilisateurs</h2>
+      <div class="testimonials">
+        <div class="testimonial">
+          <p class="testimonial-text">"J'avais essayé de construire mon propre système Notion pendant des mois. En 10 minutes avec ce template, j'avais quelque chose que j'utilise encore tous les lundis."</p>
+          <div class="testimonial-author">Marie L.</div>
+          <div class="testimonial-role">Consultante marketing indépendante</div>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-text">"Le pipeline projets m'a fait retrouver une relance oubliée à 1 800€ la première semaine. Le template est amorti depuis longtemps."</p>
+          <div class="testimonial-author">Thomas R.</div>
+          <div class="testimonial-role">Développeur freelance</div>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial-text">"Simple, pas surchargé. C'est rare de voir un outil qui fait exactement ce qu'il promet sans fonctionnalités inutiles."</p>
+          <div class="testimonial-author">Juliette M.</div>
+          <div class="testimonial-role">Designer UX freelance</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIX -->
+  <section class="section-price">
+    <div class="container">
+      <h2>Un investissement unique</h2>
+      <p class="section-sub">Pas d'abonnement. Tu paies une fois, tu l'utilises pour toujours.</p>
+      <div class="price-card">
+        <div class="price-name">Template Notion — Pilotage Business Solo</div>
+        <div class="price-amount"><span>€</span>27</div>
+        <div class="price-note">Paiement unique · TVA incluse · Accès à vie</div>
+        <ul class="price-features">
+          <li>Template Notion complet (6 sections)</li>
+          <li>Formules préconfigurées</li>
+          <li>Guide d'installation 10 min</li>
+          <li>Guide de prise en main semaine 1</li>
+          <li>Mises à jour futures incluses</li>
+        </ul>
+        <a href="https://solosysteme.lemonsqueezy.com" class="btn-price">Obtenir le template maintenant</a>
+        <p class="price-guarantee">Accès immédiat après paiement · Remboursement 7 jours si insatisfait</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-faq">
+    <div class="container">
+      <h2>Questions fréquentes</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">Est-ce que j'ai besoin d'un compte Notion payant ?</div>
+          <div class="faq-answer">Non. Le template fonctionne entièrement sur le plan gratuit de Notion. Aucun abonnement supplémentaire n'est nécessaire.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Je ne maîtrise pas bien Notion — c'est pour moi ?</div>
+          <div class="faq-answer">Oui. Le guide d'installation te prend par la main étape par étape. Si tu sais dupliquer une page Notion, tu peux tout configurer en moins de 10 minutes.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Comment je reçois le template après paiement ?</div>
+          <div class="faq-answer">Immédiatement après l'achat, tu reçois un email avec le lien de duplication Notion. Un clic et le template est dans ton espace.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Est-ce que je peux le personnaliser ?</div>
+          <div class="faq-answer">Totalement. Une fois dupliqué dans ton Notion, tu es libre de modifier, ajouter ou supprimer ce que tu veux. C'est ton template.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Et si ça ne me convient pas ?</div>
+          <div class="faq-answer">Politique de remboursement 7 jours, sans question. Envoie un email à hdourthe@gmail.com et tu es remboursé dans les 48h.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER CTA -->
+  <section class="section-footer-cta">
+    <div class="container">
+      <h2>Arrête de gérer ton business dans ta tête.</h2>
+      <p>27€ pour avoir un système qui fonctionne dès lundi matin.</p>
+      <a href="https://solosysteme.lemonsqueezy.com" class="btn-footer">Obtenir le template — 27€</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Solo Système · <a href="mailto:contact@solosysteme.fr" style="color: inherit;">contact@solosysteme.fr</a></p>
+  </footer>
+
+</body>
+</html>
